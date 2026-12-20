@@ -141,6 +141,7 @@ const SWITCH_EARLY = 5;    // 기준 교시가 끝나기 몇 분 전에 다음 �
 // 요일별 기준 교시(1=월 … 5=금). 그 교시에 수업이 없는 날은 그날 마지막 수업을 기준으로 합니다.
 const SWITCH_PERIOD = { 1: '6', 2: '6', 3: '5', 4: '6', 5: '6' };
 const REFRESH_MIN = 5;     // 시트 자동 갱신 간격(분)
+const DUTY_NOTE = '청소 당번은\n➊교실 벽에 붙은 책상 아래, 신발장 앞 쓸기\n➋대걸레로 교실 전체 닦기';   // 설정 탭에 '청소 안내'가 없을 때 쓰는 기본 글
 const SUBMIT_MAX = 3;      // 제출 상자에 보일 최대 개수(넘치면 글씨를 줄여 맞춤)
 // 담임교사 이름: [담당]이 이 이름으로 시작하는 교시만 수업 내용을 보여 줍니다. 아니면 이동 안내를 보여 줍니다.
 // 주소 뒤에 ?teacher=이름 을 붙여 지정합니다. 없으면 '담임교사'(데모 시트의 담임 칸 이름)입니다.
@@ -351,6 +352,8 @@ function render(rows) {
   if (rc.today) html += who('분리수거', rich(rc.today.names));   // 칸에 적은 그대로(○ 포함)
   else if (CFG.recycle && CFG.recycle === DAY[target.getDay()]) html += who('분리수거', '');
   $('dutyList').innerHTML = html || '<div class="empty">당번이 없습니다.</div>';
+  // 청소 안내 글: 설정 탭의 '청소 안내' 값(줄바꿈 가능), 없으면 아래 기본 글
+  $('dutyNote').innerHTML = rich(T('청소 안내', DUTY_NOTE)).replace(/\n/g, '<br>');
   $('dutyNote').style.display = cd.today ? '' : 'none';   // 청소 안내는 오늘 청소 당번이 있는 날에만
 
   dirty = false;
