@@ -131,8 +131,8 @@ i,u{color:var(--sub)}
 /* ===== 설정 ===== */
 const P = new URLSearchParams(location.search);
 // 구글 시트 ID: 시트 주소 https://docs.google.com/spreadsheets/d/【이 부분】/edit
-// 공개 저장소에 ID를 남기지 않도록 주소 뒤에 ?sheet=ID 를 붙여 지정합니다. (아래 '' 안에 적어도 됩니다)
-const SHEET_ID = P.get('sheet') || '';
+// 주소 뒤에 ?sheet=ID 를 붙이면 그 시트를 읽고, 없으면 아래 기본 시트를 읽습니다.
+const SHEET_ID = P.get('sheet') || '1jbf8nKiKqyRhztUUoj4FJ3w1UfKdCCcv0sV4o7D7P0Q';
 // 안내화면은 '화면' 탭 하나만 읽습니다. 이 탭은 주안·수업내용·당번:청소·제출·당번:분리수거·시간표 탭을 수식으로 모아 둔 것입니다.
 const TAB = '화면', RANGE = 'A1:AP600';
 // '화면' 탭의 칸 위치(0부터): 수업 A~H, 청소 J~K, 제출 M~O, 분리수거 Q~R, 기본 시간표 X~AD, D-day AF~AG, 전담 메시지 AI~AK, 섹션 제목 AM~AN, 분리수거 요일 AP (D-day부터는 설정 탭에서 옴)
