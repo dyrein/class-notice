@@ -5,7 +5,7 @@
 
 바로 보기: <https://dyrein.github.io/class-notice/>
 
-![1920×1080 안내화면 미리보기(예시 데이터)](docs/screenshot.png)
+![1920×1080 안내화면 미리보기(예시 데이터)](docs/screenshot-apple.png)
 
 ## 목차
 
