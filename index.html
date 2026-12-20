@@ -12,7 +12,7 @@
 @font-face{font-family:Paperlogy;font-weight:300;font-display:swap;src:local('Paperlogy 3 Light'),local('Paperlogy-3Light'),local('페이퍼로지 3 Light'),url(fonts/Paperlogy-3Light.woff) format('woff')}
 @font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:local('Paperlogy 4 Regular'),local('Paperlogy-4Regular'),local('페이퍼로지 4 Regular'),url(fonts/Paperlogy-4Regular.woff) format('woff')}
 @font-face{font-family:Paperlogy;font-weight:700;font-display:swap;src:local('Paperlogy 7 Bold'),local('Paperlogy-7Bold'),local('페이퍼로지 7 Bold'),url(fonts/Paperlogy-7Bold.woff) format('woff')}
-/* 색: Apple식 팔레트. 밝은 모드(기본) / 다크 모드(body.theme-color). 강조색은 파랑 하나 */
+/* 색: Apple식 팔레트. 밝은 모드 / 다크 모드(body.theme-color, 기본). 강조색은 파랑 하나 */
 :root{--bg:#f5f5f7;--ink:#1d1d1f;--main:#0066cc;--main-strong:#0066cc;--sub:#1d1d1f;--box-bg:#fff;--box-line:#e0e0e0;--main-bg:#fff;--label:#7a7a7a;--note:#7a7a7a;--faint:#7a7a7a;--memo:#333;--now-bg:rgba(0,102,204,.08);--tip-bg:rgba(245,245,247,.8);--card-bg:#fff;--card-ink:#1d1d1f;--card-note:#7a7a7a;--card-sub:#1d1d1f}
 body.theme-color{--bg:#000;--ink:#fff;--main:#2997ff;--main-strong:#2997ff;--sub:#fff;--box-bg:#272729;--box-line:#2a2a2c;--main-bg:#272729;--label:#ccc;--note:#ccc;--faint:#ccc;--memo:#f5f5f7;--now-bg:rgba(41,151,255,.16);--tip-bg:rgba(0,0,0,.8);--card-bg:#272729;--card-ink:#fff;--card-note:#ccc;--card-sub:#fff}
 .side{--ink:var(--card-ink);--note:var(--card-note);--faint:var(--card-note);--sub:var(--card-sub);--bg:var(--card-bg)}
@@ -509,7 +509,7 @@ function applyTheme(dark) {
 }
 let savedTheme = null;
 try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
-applyTheme(savedTheme === 'color');
+applyTheme(savedTheme !== 'basic');   // 기본은 다크 모드, 밝은 모드를 고른 적이 있으면 밝은 모드
 $('themeBtn').onclick = () => applyTheme(!document.body.classList.contains('theme-color'));
 $('sheetLink').href = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`;
 
