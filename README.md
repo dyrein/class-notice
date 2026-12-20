@@ -3,7 +3,7 @@
 교실 TV·전자칠판에 하루 수업, 제출·확인, 당번, 행사 D-day를 한 화면으로 띄우는 HTML 안내화면입니다.
 교사는 구글 시트만 고치고, 화면은 5분마다 시트의 `화면` 탭을 읽어 스스로 바뀝니다.
 
-바로 보기: <https://dyrein.github.io/class-notice/?demo>
+바로 보기: <https://dyrein.github.io/class-notice/>
 
 ![1920×1080 안내화면 미리보기(예시 데이터)](docs/screenshot.png)
 
