@@ -12,9 +12,9 @@
 @font-face{font-family:Paperlogy;font-weight:300;font-display:swap;src:local('Paperlogy 3 Light'),local('Paperlogy-3Light'),local('페이퍼로지 3 Light'),url(fonts/Paperlogy-3Light.woff) format('woff')}
 @font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:local('Paperlogy 4 Regular'),local('Paperlogy-4Regular'),local('페이퍼로지 4 Regular'),url(fonts/Paperlogy-4Regular.woff) format('woff')}
 @font-face{font-family:Paperlogy;font-weight:700;font-display:swap;src:local('Paperlogy 7 Bold'),local('Paperlogy-7Bold'),local('페이퍼로지 7 Bold'),url(fonts/Paperlogy-7Bold.woff) format('woff')}
-/* 색: 밝은 모드(기본) / 다크 모드(body.theme-color) */
-:root{--bg:#faf9f5;--ink:#141413;--main:#cc785c;--main-strong:#a9583e;--sub:#e8a55a;--box-bg:#faf9f5;--box-line:#e6dfd8;--main-bg:#fff;--label:#6c6a64;--note:#6c6a64;--faint:#8e8b82;--memo:#3d3d3a;--now-bg:rgba(204,120,92,.12);--tip-bg:rgba(250,249,245,.9);--card-bg:#faf9f5;--card-ink:#141413;--card-note:#6c6a64;--card-sub:#a8650f}
-body.theme-color{--bg:#181715;--ink:#faf9f5;--main-strong:#e0957a;--box-bg:#1f1e1b;--box-line:#252320;--main-bg:#1f1e1b;--label:#a09d96;--note:#a09d96;--memo:#e6dfd8;--now-bg:rgba(204,120,92,.18);--tip-bg:rgba(24,23,21,.9);--card-bg:#252320;--card-ink:#faf9f5;--card-note:#a09d96;--card-sub:#e8a55a}
+/* 색: Apple식 팔레트. 밝은 모드(기본) / 다크 모드(body.theme-color). 강조색은 파랑 하나 */
+:root{--bg:#f5f5f7;--ink:#1d1d1f;--main:#0066cc;--main-strong:#0066cc;--sub:#1d1d1f;--box-bg:#fff;--box-line:#e0e0e0;--main-bg:#fff;--label:#7a7a7a;--note:#7a7a7a;--faint:#7a7a7a;--memo:#333;--now-bg:rgba(0,102,204,.08);--tip-bg:rgba(245,245,247,.8);--card-bg:#fff;--card-ink:#1d1d1f;--card-note:#7a7a7a;--card-sub:#1d1d1f}
+body.theme-color{--bg:#000;--ink:#fff;--main:#2997ff;--main-strong:#2997ff;--sub:#fff;--box-bg:#272729;--box-line:#2a2a2c;--main-bg:#272729;--label:#ccc;--note:#ccc;--faint:#ccc;--memo:#f5f5f7;--now-bg:rgba(41,151,255,.16);--tip-bg:rgba(0,0,0,.8);--card-bg:#272729;--card-ink:#fff;--card-note:#ccc;--card-sub:#fff}
 .side{--ink:var(--card-ink);--note:var(--card-note);--faint:var(--card-note);--sub:var(--card-sub);--bg:var(--card-bg)}
 /* 크기 기준: 1rem = 화면 높이의 1% */
 html{font-size:1vh}
@@ -121,8 +121,8 @@ i,u{color:var(--sub)}
 </div>
 <button type="button" class="theme-btn" id="themeBtn" title="색 테마 바꾸기"></button>
 <div class="tip">
-  <span><kbd>Ctrl</kbd> + <kbd>b</kbd> : <b>코랄</b></span>
-  <span><kbd>Ctrl</kbd> + <kbd>i</kbd> · <kbd>u</kbd> : <i>앰버</i></span>
+  <span><kbd>Ctrl</kbd> + <kbd>b</kbd> : <b>파랑</b></span>
+  <span><kbd>Ctrl</kbd> + <kbd>i</kbd> · <kbd>u</kbd> : <i>굵게</i></span>
   <span>날짜 더블클릭 : 다른 날 수업 · <kbd>Esc</kbd> : 오늘로</span>
   <span><kbd>Alt</kbd> + <kbd>r</kbd> : <a id="sheetLink" target="_blank" rel="noopener">시트</a> 다시 불러오기</span>
   <span id="status"></span>
@@ -504,7 +504,7 @@ if (document.fonts) document.fonts.ready.then(() => { fitRows(); fitSubmit(); })
 /* ===== 색 테마 (왼쪽 아래 버튼: 바꿀 테마를 보여 줍니다) ===== */
 function applyTheme(dark) {
   document.body.classList.toggle('theme-color', dark);
-  $('themeBtn').innerHTML = (dark ? '밝은 모드로' : '다크 모드로') + `<span style="background:${dark ? '#faf9f5' : '#181715'}"></span><span style="background:#cc785c"></span>`;
+  $('themeBtn').innerHTML = (dark ? '밝은 모드로' : '다크 모드로') + `<span style="background:${dark ? '#f5f5f7' : '#000'}"></span><span style="background:${dark ? '#0066cc' : '#2997ff'}"></span>`;
   try { localStorage.setItem(THEME_KEY, dark ? 'color' : 'basic'); } catch (e) {}
 }
 let savedTheme = null;
