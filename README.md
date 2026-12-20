@@ -5,7 +5,7 @@
 
 바로 보기: <https://dyrein.github.io/class-notice/>
 
-![1920×1080 안내화면 미리보기(예시 데이터)](docs/screenshot-dark.png)
+![1920×1080 안내화면 미리보기(데모 시트, 9월 17일 3교시)](docs/screenshot-0917.png)
 
 ## 목차
 
