@@ -211,7 +211,7 @@ function lessons(rows, date) {
   if (day.length) return { event: clean(day[0][6]), periods: day.map(r => {
     const subj = clean(r[3]), ex = clean(r[5]), ev = clean(r[8]);
     const isPage = !ex || ex === '-' || /^보완/.test(ex) || /^[\d\s\-–~(),.쪽p]+$/.test(ex);   // 쪽수면 화면에 내지 않음
-    return TEACHER && str(r[7]).startsWith(TEACHER) ? { label: str(r[1]), time: r[2], subj, content: clean(r[4]), supply: isPage ? '' : ex, ev }
+    return ((TEACHER && str(r[7]).startsWith(TEACHER)) || str(r[7]).startsWith('담임')) ? { label: str(r[1]), time: r[2], subj, content: clean(r[4]), supply: isPage ? '' : ex, ev }
       : { label: str(r[1]), time: r[2], subj, content: subj && moveText(subj), supply: '', ev };
   }) };
   const base = block(rows, COL.base, 7), c = (base[0] || []).findIndex(h => String(h).replace(/\s|요일/g, '') === DAY[date.getDay()]);
