@@ -135,7 +135,7 @@ const P = new URLSearchParams(location.search);
 const SHEET_ID = P.get('sheet') || '1jbf8nKiKqyRhztUUoj4FJ3w1UfKdCCcv0sV4o7D7P0Q';
 // 안내화면은 '화면' 탭 하나만 읽습니다. 이 탭은 주안·수업내용·당번:청소·제출·당번:분리수거·시간표 탭을 수식으로 모아 둔 것입니다.
 const TAB = '화면', RANGE = 'A1:AP600';
-// '화면' 탭의 칸 위치(0부터): 수업 A~H, 청소 J~K, 제출 M~O, 분리수거 Q~R, 기본 시간표 X~AD, D-day AF~AG, 전담 메시지 AI~AK, 섹션 제목 AM~AN, 분리수거 요일 AP (D-day부터는 설정 탭에서 옴)
+// '화면' 탭의 칸 위치(0부터): 수업 A~I, 청소 J~K, 제출 M~O, 분리수거 Q~R, 기본 시간표 X~AD, D-day AF~AG, 전담 메시지 AI~AK, 섹션 제목 AM~AN, 분리수거 요일 AP (D-day부터는 설정 탭에서 옴)
 const COL = { lesson: 0, clean: 9, submit: 12, role: 16, base: 23, dday: 31, msg: 34, title: 38, recycle: 41 };
 const SWITCH_EARLY = 5;    // 기준 교시가 끝나기 몇 분 전에 다음 날 수업으로 바꿀지
 // 요일별 기준 교시(1=월 … 5=금). 그 교시에 수업이 없는 날은 그날 마지막 수업을 기준으로 합니다.
@@ -204,7 +204,7 @@ function sample() {
 }
 
 /* ===== '화면' 탭 읽기 ===== */
-// 수업(A~H: 날짜 | 교시 | 시간 | 과목 | 내용 | 쪽수·준비물 | 행사 | 담당)에서 그날 것만 뽑습니다.
+// 수업(A~I: 날짜 | 교시 | 시간 | 과목 | 내용 | 쪽수·준비물 | 행사 | 담당 | 평가)에서 그날 것만 뽑습니다.
 // 그날이 없으면 기본 시간표(X~AD: 교시 | 시간 | 월~금)의 과목만 보여 줍니다.
 function lessons(rows, date) {
   const day = block(rows.slice(1), COL.lesson, 9).filter(r => str(r[0]) === ymd(date));   // I열: 평가
@@ -217,7 +217,7 @@ function lessons(rows, date) {
   const base = block(rows, COL.base, 7), c = (base[0] || []).findIndex(h => String(h).replace(/\s|요일/g, '') === DAY[date.getDay()]);
   return { event: '', periods: base.slice(1).map(r => ({ label: str(r[0]), time: r[1], subj: str(c > 0 ? r[c] : ''), content: '', supply: '' })) };
 }
-// 청소(J~K: 날짜 | 당번, 예: '11/23(월)' | '양현종↵이준찬')에서 오늘과 다음 청소를 찾습니다.
+// 청소(J~K: 날짜 | 당번, 예: '11/23(월)' | '1번↵2번')에서 오늘과 다음 청소를 찾습니다.
 // 분리수거(Q~R)도 같은 형식이라 col을 바꿔 씁니다. keepEmpty면 이름이 빈 날짜도 남깁니다.
 function cleaning(rows, date, col = COL.clean, keepEmpty = false) {
   const list = [];
